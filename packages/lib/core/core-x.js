@@ -42,7 +42,7 @@ export const REX_X = (() => {
   const trimLines = (text) => text.replace(/\s*\n\s*/g, '\n').trim();
 
   /** Removes empty lines and multiple spaces. */
-  const removeEmptySpaces = (text) => text.replace(/\s*\n+\s*/g, '\n').replace(/(\n|\s){2,}/g, '$1').trim();
+  const removeEmptySpaces = (text) => text.replace(/\s*\n+\s*/g, '\n').replace(/(\s){2,}/g, '$1').trim();
 
   /** constructor method */
   const main = (text) => Object.freeze({
@@ -473,6 +473,7 @@ export const clearTimeouts = (...skip) => {
 
 /**
 Fetches a URL resource with options and a callback function. Returns a stateful request container.
+Option `resolver: 'body'` skips content-type parsing and returns the readable response stream.
 @param {string | URL | RequestInit | Record<string, unknown>} url
 @param {RequestInit | Record<string, unknown> | Function} options
 @return {Promise<Response>}
@@ -492,6 +493,7 @@ export const fetchRequest = (url, options = {}) => {
     'image/': 'blob', 'video/': 'blob', 'audio/': 'blob', 'font/': 'blob', 
     'application/': 'arrayBuffer',
   }, resolverKeys = Object.keys(resolvers);
+  const resolver = options.resolver; delete options.resolver;
   const callback = options.callback; delete options.callback;
   const timeout = Number(options.timeout) || 50e3; delete options.timeout;
   const abortController = new AbortController(); options.signal = abortController.signal;
@@ -526,9 +528,10 @@ export const fetchRequest = (url, options = {}) => {
     abort: (code = NaN) => { abortController.abort(); request.aborted ||= code || 1; },
   };
   const tId = setTimeout(() => request.abort(-1), timeout);
-  const resolver = (response, type) => {
+  const resolve = (response, type) => {
+    if (resolver === 'body') { return response.body; }
     const method = resolvers[resolverKeys.find((k) => type?.includes(k))] || text;
-    return response?.[method]();
+    return response[method]?.() ?? response.body;
   };
   const processor = () => {
     clearTimeout(tId); request.duration = Date.now() - request.time; callback?.(request);
@@ -537,7 +540,7 @@ export const fetchRequest = (url, options = {}) => {
     .then((response) => {
       request.response = response; request.responseHeaders = getHeadersObj(response.headers);
       if (!response.ok) { throw new Error(`[${response.status}] ${response.statusText}`); }
-      return resolver(response, request.responseHeaders[contentType]);
+      return resolve(response, request.responseHeaders[contentType]);
     })
     .then((result) => (request.result = result))
     .catch((error) => (request.error = error))

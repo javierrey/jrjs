@@ -36,8 +36,8 @@ const config = {
   port: 55555,
   publicDir: './view',
   servicesDir: './services',
-  indexFile: 'index.html',
-  serviceFile: 'index.js',
+  viewIndex: 'index.html',
+  serviceIndex: 'index.js',
   proxyRoute: '/proxy',
   timeout: 50e3,
   uploadLimit: 8e6,
@@ -202,7 +202,7 @@ const findService = (pathname) => {
   const base = safeJoin(servicesRoot, pathname);
   if (!base) { return null; }
   const candidates = pathname.endsWith('/')
-    ? [pathmod.join(base, config.serviceFile)] : [`${base}.js`, pathmod.join(base, config.serviceFile)];
+    ? [pathmod.join(base, config.serviceIndex)] : [`${base}.js`, pathmod.join(base, config.serviceIndex)];
   return candidates.find((file) => statOf(file)?.isFile()) ?? null;
 };
 
@@ -233,7 +233,7 @@ const handler = async (req, res) => {
       res.writeHead(308, { location: `${url.pathname}/${url.search}` });
       return res.end();
     }
-    const indexPath = pathmod.join(publicPath, config.indexFile), indexStat = statOf(indexPath);
+    const indexPath = pathmod.join(publicPath, config.viewIndex), indexStat = statOf(indexPath);
     if (indexStat?.isFile()) { return sendFile(req, res, indexPath, indexStat); }
   }
 

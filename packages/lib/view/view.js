@@ -116,12 +116,12 @@ Returns the current view size rank, based on a viewport width and height.
 The chosen rank thresholds are practical heuristic intermediates in logical pixels.
 Some devices may overlap the defined ranges.
 Numeric ranks allow layouts to fit across a range of size types.
-0: null (no display)
+0: null (no display, cli)
 1: mini (watch)
 2: small (phone)
 3: medium (tablet)
 4: large (desktop)
-5: maxi (ultra large desktop, spatial display)
+5: ultra (ultra large desktop, spatial display)
 */
 export const getViewSizeRank = (width, height) => {
   let size = height * 16 / 9; if (size > width) { size = width; }
