@@ -1,0 +1,47 @@
+.*/
+.*.*
+
+_ignore/
+node_modules/
+gen/
+cache/
+dist/
+bin/
+logs/
+temp/
+
+*.cache*
+*.*.map
+*.min.*
+*.tmp
+*.bak
+*.log
+*.zip
+*.tgz
+*.exe
+
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+*.tsbuildinfo
+
+.DS_Store*
+.Spotlight-V*
+.Trashes
+[Tt]humbs.db
+ehthumbs.db
+
+!/.github/
+!/.specify/
+!.storybook/
+
+/packages/**/imported/
+!/packages/imports/**
+/packages/imports/drive/dev_modules/electron_modules/**
+
+!_exclude/code/**
+
+# !_exclude
+# local_modules/
+# !_local_modules/**/*
+# !*/*.zip

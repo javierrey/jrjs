@@ -1,0 +1,261 @@
+----------------------------------------------------------
+jrjs-template-logs.txt
+----------------------------------------------------------
+----------------------------------------------------------
+----------------------------------------------------------
+----------------------------------------------------------
+----------------------------------------------------------
+----------------------------------------------------------
+--------------------------------
+server resolveRoute
+--------------------------------
+--------------------------------
+// mac:
+
+╭─reyj@localhost ~/home/projects/apps/js/jrjs-template ‹dev› 
+╰─$ npr start:dev
+
+> jrjs-template@0.0.0 start:dev
+> node --preserve-symlinks --preserve-symlinks-main ./packages/main/drive/index.js "{}"
+
+
+[INFO 2026-05-28 Th 23:36:12.834] W0 @run.js:73:7
+Primary id 0, pid 18693, workersSize 1, []
+
+[INFO 2026-05-28 Th 23:36:12.883] W1 @run.js:101:7
+Worker id 1, pid 18694, [jrjs/packages/lib/drive/server/run.js]
+
+[INFO 2026-05-28 Th 23:36:12.901] W1 @run.js:57:5
+OK: [primaryConfig,baseDir,publicDir,privateDir,protocol,host,port,sslCert,sslKey,timeout,clientsSize,clientPortsSize,largeThreshold,uploadLimit,baseFolder,privateFolder,publicFolder,isSSL,cert,key]
+
+[INFO 2026-05-28 Th 23:36:12.907] W1 "server" @server.js:238:9
+Server listening on http://0.0.0.0:3000
+
+[DEBUG 2026-05-28 Th 23:37:36.704] W1 "server" @server.js:106:7
+resolveRoute referer "undefined", route [Users,reyj,home,projects,apps,js,jrjs-template,packages,view] (true, false): 
+{
+  root: '',
+  path: '/Users/reyj/home/projects/apps/js/jrjs-template/packages/main/view',
+  slug: '/',
+  query: '',
+  anchor: '',
+  open: 1
+}
+{
+  topPath: '/Users/reyj/home/projects/apps/js/jrjs-template/packages/main/view',
+  topOpen: 1
+}
+
+[DEBUG 2026-05-28 Th 23:37:36.740] W1 "server" @server.js:106:7
+resolveRoute referer "undefined", route [.well-known,appspecific] (true, false): 
+{
+  root: '',
+  path: '/.well-known/appspecific',
+  slug: '/com.chrome.devtools.json',
+  query: '',
+  anchor: '',
+  open: 0
+}
+{ topPath: '/.well-known/appspecific', topOpen: 0 }
+
+[DEBUG 2026-05-28 Th 23:37:36.756] W1 "server" @server.js:106:7
+resolveRoute referer "http://localhost:3000/Users/reyj/home/projects/apps/js/jrjs-template/packages/", route [Users,reyj,home,projects,apps,js,jrjs-template,packages,lib,view] (false, true): 
+{
+  root: '',
+  path: '/Users/reyj/home/projects/apps/js/jrjs-template/packages/lib/view',
+  slug: '/view-x.js',
+  query: '',
+  anchor: '',
+  open: 0
+}
+{ topPath: '/.well-known/appspecific', topOpen: 0 }
+
+--------------------------------
+// win:
+
+javier@JRC0 MINGW64 /c/home/projects/apps/js/jrjs-template (dev)
+$ npr start:dev
+
+> jrjs-template@0.0.0 start:dev
+> node --preserve-symlinks --preserve-symlinks-main ./packages/main/drive/index.js "{}"
+
+
+[INFO 2026-05-28 Th 22:54:47.858] W0 @run.js:73:7
+Primary id 0, pid 32584, workersSize 1, []
+
+[INFO 2026-05-28 Th 22:54:47.920] W1 @run.js:101:7
+Worker id 1, pid 31692, [jrjs/packages/lib/drive/server/run.js]
+
+[INFO 2026-05-28 Th 22:54:47.961] W1 @run.js:57:5
+OK: [primaryConfig,baseDir,publicDir,privateDir,protocol,host,port,sslCert,sslKey,timeout,clientsSize,clientPortsSize,largeThreshold,uploadLimit,baseFolder,privateFolder,publicFolder,isSSL,cert,key]
+
+[INFO 2026-05-28 Th 22:54:47.968] W1 "server" @server.js:238:9
+Server listening on http://0.0.0.0:3000
+
+[DEBUG 2026-05-28 Th 22:55:04.402] W1 "server" @server.js:106:7
+resolveRoute referer "undefined", route [home,projects,apps,js,jrjs-template,packages,view] (true, false): 
+{
+  root: '',
+  path: '/home/projects/apps/js/jrjs-template/packages/main/view',
+  slug: '/',
+  query: '',
+  anchor: '',
+  open: 1
+}
+{
+  topPath: '/home/projects/apps/js/jrjs-template/packages/main/view',
+  topOpen: 1
+}
+
+[DEBUG 2026-05-28 Th 22:55:05.019] W1 "server" @server.js:106:7
+resolveRoute referer "http://192.168.1.237:3000/home/projects/apps/js/jrjs-template/packages/", route [home,projects,apps,js,jrjs-template,packages,view,lib,view] (false, true): 
+{
+  root: '',
+  path: '/home/projects/apps/js/jrjs-template/packages/lib/view',
+  slug: '/view-x.js',
+  query: '',
+  anchor: '',
+  open: 0
+}
+{
+  topPath: '/home/projects/apps/js/jrjs-template/packages/main/view',
+  topOpen: 1
+}
+
+[DEBUG 2026-05-28 Th 22:55:05.025] W1 "server" @server.js:106:7
+resolveRoute referer "http://192.168.1.237:3000/home/projects/apps/js/jrjs-template/packages/lib/view/view-x.js", route [home,projects,apps,js,jrjs-template,packages,view,lib,view] (false, true): 
+{
+  root: '',
+  path: '/home/projects/apps/js/jrjs-template/packages/lib/view',
+  slug: '/view.js',
+  query: '',
+  anchor: '',
+  open: 0
+}
+{
+  topPath: '/home/projects/apps/js/jrjs-template/packages/main/view',
+  topOpen: 1
+}
+
+[DEBUG 2026-05-28 Th 22:55:05.027] W1 "server" @server.js:106:7
+resolveRoute referer "http://192.168.1.237:3000/home/projects/apps/js/jrjs-template/packages/lib/view/view-x.js", route [home,projects,apps,js,jrjs-template,packages,view,lib,core] (false, true): 
+{
+  root: '',
+  path: '/home/projects/apps/js/jrjs-template/packages/lib/core',
+  slug: '/core-x.js',
+  query: '',
+  anchor: '',
+  open: 0
+}
+{
+  topPath: '/home/projects/apps/js/jrjs-template/packages/main/view',
+  topOpen: 1
+}
+
+[DEBUG 2026-05-28 Th 22:55:05.032] W1 "server" @server.js:106:7
+resolveRoute referer "http://192.168.1.237:3000/home/projects/apps/js/jrjs-template/packages/lib/view/view.js", route [home,projects,apps,js,jrjs-template,packages,view,lib,core] (false, true): 
+{
+  root: '',
+  path: '/home/projects/apps/js/jrjs-template/packages/lib/core',
+  slug: '/core.js',
+  query: '',
+  anchor: '',
+  open: 0
+}
+{
+  topPath: '/home/projects/apps/js/jrjs-template/packages/main/view',
+  topOpen: 1
+}
+
+--------------------------------
+// copilot:
+
+
+Analyzed HTTP headers and Mac log differences
+Let me look at the log files and relevant source code to understand the issue.
+
+Reviewed 3 files
+Now let me find the server.js file to understand the resolveRoute logic.
+
+Searched for "resolveRoute topPath topOpen server.js"
+Now let me find the actual server.js file where resolveRoute and topPath are managed.
+
+Searched for files matching server.js and created todos
+Now I have the key piece. Let me read the resolveRoute function completely and the surrounding context.
+
+Executed commands and proposed solution to prevent overwrite
+I have a clear picture of the bug. Here's the analysis:
+
+Root Cause
+The resolveRoute function tracks topPath per client — the path of the top-level page request (no referer) used to reconstruct filesystem paths for all subsequent file requests (JS/CSS imports).
+
+The problem: Chrome on macOS automatically sends a GET /.well-known/appspecific/com.chrome.devtools.json request (DevTools protocol discovery). This request has:
+
+No referer header (browser-initiated)
+open: 0 (it's a file, not a directory)
+The current condition on line 98 is:
+
+
+if (!request.headers.referer || !props.topPath)
+Because !request.headers.referer is true, it overwrites topPath with /.well-known/appspecific right after the page load set it correctly. All subsequent JS imports then resolve relative to that garbage path.
+
+On Windows, Chrome doesn't make this request (or the timing differs), so topPath stays correct.
+
+The Fix
+The condition should only update topPath when:
+
+topPath is not yet set (initial state), OR
+There's no referer AND the request is an open (directory/page) request — a real navigation
+This rejects the DevTools probe (open: 0, no referer) from overwriting an already-valid topPath.
+
+Executed command in terminal
+Ran sed -i 's/const isTop = !request\.headers\.referer...
+Ran sed -n '95,105p' /mnt/c/home/projects/apps/js/jrjs...
+Fix applied. Here's a summary of the change in jrjs/packages/lib/drive/server/server.js:
+
+Before:
+
+
+const isTop = !request.headers.referer || !props.topPath;if (!request.headers.referer || !props.topPath) {
+After:
+
+
+const isTop = !props.topPath || (!request.headers.referer && urlParts.open);if (!props.topPath || (!request.headers.referer && urlParts.open)) {
+Why this works:
+
+Request	Before	After
+Initial page (open:1, no referer, topPath empty)	Updates topPath ✓	Updates topPath ✓
+Chrome DevTools probe (/.well-known/appspecific, open:0, no referer)	Overwrites topPath ✗	Skipped — topPath already set, open:0 ✓
+New page navigation (open:1, no referer, topPath set)	Updates topPath ✓	Updates topPath ✓
+JS/CSS imports (has referer)	Unchanged ✓	Unchanged ✓
+The root condition was OR — any referer-less request could overwrite topPath. The fix makes it AND: a referer-less request only updates topPath when urlParts.open is 1, which is only true for real page navigations (URLs ending in /), not file probes like the Chrome DevTools discovery request.
+
+Completed: Propose solution to prevent topPath overwrite (3/3)
+
+Claude Sonnet 4.6 • 1x
+
+--------------------------------
+
+const resolveRoute = (request, urlParts, props) => {
+  let route = urlParts.path.split('/').slice(1);
+  const isTop = !props.topPath || (!request.headers.referer && urlParts.open);
+  if (isTop) { props.topPath = urlParts.path; props.topOpen = urlParts.open; }
+  if (urlParts.path !== props.topPath) {
+    const topRoute = props.topPath.split('/').slice(1); let offset = 0;
+    while (route[offset] === topRoute[offset]) { offset++; }
+    route = [...topRoute.slice(0, offset + props.topOpen), ...route.slice(offset)];
+  }
+  // log.debug(
+  //   `resolveRoute referer "${request.headers.referer}", route [${route}] (${isTop}, ${urlParts.path !== props.topPath}): `,
+  //   urlParts, props,
+  // );
+  return route;
+};
+
+--------------------------------
+----------------------------------------------------------
+----------------------------------------------------------
+----------------------------------------------------------
+----------------------------------------------------------
+----------------------------------------------------------
+----------------------------------------------------------

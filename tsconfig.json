@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "ESNext",
+    "lib": ["ESNext", "DOM", "WebWorker"],
+    "types": ["node"],
+    "typeRoots": ["./node_modules/jrjs/packages/imports/drive/dev_modules/@types"],
+    "allowJs": true,
+    "maxNodeModuleJsDepth": 2,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationMap": true,
+    "checkJs": false,
+    "sourceMap": false,
+    "composite": false,
+    "strict": true,
+    "incremental": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "files": ["globals.d.ts"],
+  "include": ["**/*"],
+  "exclude": [
+    "_exclude",
+    "node_modules",
+    "local_modules",
+    "dist",
+    "gen",
+    "**/*.{test,spec}.*",
+    "packages/**/jrjs"
+  ]
+}
