@@ -76,69 +76,80 @@ const TIME_OFFSET = new Date().getTimezoneOffset();
 </style>
 </head>
 <body>
-<h1>Trading 212 Pie Comparison (<span class="ccy">GBP</span>) - Yahoo Finance</h1>
-<div class="sub">All values converted to <span class="ccy">GBP</span>, shown as a ratio starting at 1. Same dates for every holding.</div>
+<h1>Trading 212 Pie Comparison - Yahoo Finance</h1>
+<div class="sub">
+  All values shown as a ratio starting at 1 in a the timeframe.
+  Pie text format: [ticker %].
+  Asterisk prefix ignores other lines.
+  Double asterisk ignores own line.
+  Hash ignores everything behind.
+</div>
 
 <div class="grid">
   <div><label>P1 [ticker %]</label>
     <textarea id="p1">
-SEMI.L 25
-WHCA.L 20
-VERG.L 20
-XWFS.L 15
-WENS.L 10
-VFEG.L 10
-#IITU.L 1
-#XDWT.L 1
-#IESU.L 1
-#XWES.L 1
-#ICSU.L 1
-#ESIS.L 1
-#VALL.L 1
-#VUAG.L 1
-#VWRP.L 1
-#VUAA.L 1
-#VDPG.L 1
-#VJPB.L 1
-#WLDS.L 1
-#VDPG.L 1
-#LCJG.L 1
-#FLXC.L 1
-#IRSA.L 1
+**SEMI.L
+SEMI.L 21
+WHCA.L 17
+VERG.L 17
+XWFS.L 12
+#
+WENS.L 8
+VFEG.L 8
+IITU.L 1
+XDWT.L 1
+IESU.L 1
+XWES.L 1
+ICSU.L 1
+ESIS.L 1
+VALL.L 1
+VUAG.L 1
+VWRP.L 1
+VUAA.L 1
+VDPG.L 1
+VJPB.L 1
+WLDS.L 1
+VDPG.L 1
+LCJG.L 1
+FLXC.L 1
+IRSA.L 1
     </textarea>
   </div>
   <div><label>P2 [ticker %]</label>
     <textarea id="p2">
-MU 18
-CRWD 14
-AVGO 10
-MSFT 8
+**MU
+MU 17
+CRWD 12
+GOOGL 10
+LLY 9
+JNJ 9
 BKNG 8
-CEG 8
-LLY 8
-FSLR 8
-COST 6
-JNJ 6
-WMT 6
-#AMD 1
-#MCD 1
-#V 1
-#PYPL 1
-#JPM 1
-#NVO 1
-#AAPL 1
-#MSFT 1
-#GOOGL 1
-#JNJ 1
-#SHOP 1
-#INO 1
-#LTM 1
-#EQNR 1
+FSLR 5
+COST 5
+WMT 5
+CEG 5
+#
+AMD 1
+MCD 1
+V 1
+PYPL 1
+JPM 1
+NVO 1
+AAPL 1
+MSFT 1
+GOOGL 1
+JNJ 1
+SBUX 1
+SHOP 1
+INO 1
+LTM 1
+EQNR 1
     </textarea>
   </div>
   <div><label>P3 [ticker %]</label>
     <textarea id="p3">
-*REL.L 1
+**REL.L
+REL.L 1
 RR.L 1
 GELN.L 1
 MKS.L 1
@@ -152,6 +163,7 @@ LLOY.L 1
 EAAS.L 1
 BARC.L 1
 RR.L 1
+#
 VALL.L 1
 VUAG.L 1
 VWRP.L 1
@@ -168,7 +180,18 @@ SINT.L 1
   </div>
   <div><label>P4 [ticker %]</label>
     <textarea id="p4">
-*ASML.AS 1
+**GOOGL
+MU 8
+AMD 8
+CRWD 8
+AVGO 8
+NVDA 8
+ASML 8
+TSM 8
+GOOGL 8
+AMZN 8
+META 8
+#
 OR.PA 1
 OREGE.PA 1
 SIE.DE 1
@@ -189,15 +212,17 @@ SAN.MC 1
 EDP.LS 1
 GALP.LS 1
 RYA.IR 1
-INVE.ST 1
-NOKIA.HE 1
-NDA-FI.HE 1
-SAMPO.HE 1
+INVE.ST 0
+NOKIA.HE 0
+NDA-FI.HE 0
+SAMPO.HE 0
     </textarea>
   </div>
   <div><label>P5 [ticker %]</label>
     <textarea id="p5">
-*GOOGL 1
+**AVAV
+SPCX
+GOOGL 1
 AMZN 1
 META 1
 SPCX 1
@@ -205,6 +230,7 @@ MSFT 1
 AAPL 1
 AMD 1
 NVDA 1
+#
 RGTI 1
 INGQ 1
 LAES 1
@@ -214,8 +240,13 @@ QUBT 1
   </div>
   <div><label>P6 [ticker %]</label>
     <textarea id="p6">
-*BABA 1
+**KTOS
+MSFT
+SOFI
+OUST
+BABA 1
 SONY 1
+#
 TM 1
 TEVA 1
 TCEHY 1
@@ -243,7 +274,6 @@ FPH 1
   <div class="fit"><button id="go">Update</button></div>
 </div>
 
-<div id="status"></div>
 <div class="chartbox">
   <div id="chart-summary" hidden>
     <div class="chart-title">
@@ -255,6 +285,7 @@ FPH 1
   </div>
   <div class="chartplot"><canvas id="chart"></canvas></div>
 </div>
+<div id="status"></div>
 <div id="out"></div>
 
 <div id="stock_locations">
@@ -331,7 +362,6 @@ FPH 1
 // _@ts-check
 
 const $ = (id) => document.getElementById(id);
-document.title = document.title.replace('(GBP)', `(${CURRENCY})`);
 document.querySelectorAll('.ccy').forEach((el) => { el.textContent = CURRENCY; });
 
 // the exchange list is plain text lines like "... 08:00-16:30": on load, wrap the first time range of each line in an opening_times
@@ -455,35 +485,38 @@ PIE_IDS.forEach((id) => $(id).addEventListener('input', () => $('go').classList.
 
 const setStatus = (m, err=false) => { $('status').textContent = m; $('status').className = err ? 'err' : ''; };
 
-// split a pie line into [ticker, weight, ...]; an inline # comment is cut off and quote characters (straight or curly) are dropped, e.g. "AAPL","16" # note -> AAPL 16
-const splitLine = (l) => l.replace(/#.*/, '').replace(/["'`\u2018\u2019\u201C\u201D]/g, '').trim().split(/[\s,;:]+/);
-const noteOf = (l) => { const i = l.indexOf('#'); return i < 0 ? '' : l.slice(i).trim(); }; // the inline comment, as written
+// The first # ends the input; only preceding text is parsed.
+const activeTextOf = (txt) => { const i = txt.indexOf('#'); return i < 0 ? txt : txt.slice(0, i); };
+const splitLine = (l) => l.replace(/["'`\u2018\u2019\u201C\u201D]/g, '').trim().split(/[\s,;:]+/);
 
-// a line starting with # is a comment (so is a * with no ticker after it): kept in the textarea as written, ignored by everything else
-const isComment = (l) => { const t = l.trim(); return t.startsWith('#') || (t.startsWith('*') && !splitLine(t.replace(/^\*+/, ''))[0]); };
+// Double-asterisk lines and empty single-asterisk lines are ignored.
+const isIgnoredLine = (l) => { const t = l.trim(); return t.startsWith('**') || (t.startsWith('*') && !splitLine(t.slice(1))[0]); };
 
-const emptyStarOf = (txt) => txt.split('\n').map((l) => l.trim())
-  .find((l) => l.startsWith('*') && !splitLine(l.replace(/^\*+/, ''))[0]);
+const singleStarLinesOf = (txt) => activeTextOf(txt).split('\n').map((l) => l.trim())
+  .filter((l) => l.startsWith('*') && !l.startsWith('**'));
+const emptyStarOf = (txt) => singleStarLinesOf(txt).find((l) => !splitLine(l.slice(1))[0]);
 
 // a line starting with * (and having a ticker) is the pie's only holding, at 100%; the first one counts, every other line is ignored
-const starOf = (txt) => txt.split('\n').map((l) => l.trim()).find((l) => l.startsWith('*') && splitLine(l.replace(/^\*+/, ''))[0]);
+const starOf = (txt) => singleStarLinesOf(txt).find((l) => splitLine(l.slice(1))[0]);
 
 const parsePie = (txt) => {
   if (emptyStarOf(txt)) return [];
   const star = starOf(txt);
   if (star) {
-    const [t, w] = splitLine(star.replace(/^\*+/, ''));
-    return [{ t: t.toUpperCase(), w: 1, rawW: parseFloat(w) || 0, note: noteOf(star) }];
+    const [t, w] = splitLine(star.slice(1));
+    return [{ t: t.toUpperCase(), w: 1, rawW: parseFloat(w) || 0 }];
   }
-  const rows = txt.split('\n').map((l) => l.trim()).filter((l) => l && !isComment(l)).map((l) => {
-    const [t, w] = splitLine(l); return [t.toUpperCase(), parseFloat(w) || 0, noteOf(l)]; // a missing/non-numeric weight counts as 0
+  const rows = activeTextOf(txt).split('\n').map((l) => l.trim()).filter((l) => l && !isIgnoredLine(l)).map((l) => {
+    const [t, w] = splitLine(l); return [t.toUpperCase(), w ? parseFloat(w) || 0 : 100];
   }).filter(([t, w]) => t && w >= 0);
   const tot = rows.reduce((s, r) => s + r[1], 0);
-  return rows.map(([t, w, note]) => ({ t, w: tot ? w / tot : 0, rawW: w, note }));
+  return rows.map(([t, w]) => ({ t, w: tot ? w / tot : 0, rawW: w }));
 };
 
 // the weight is the 2nd token, so dots in tickers (MC.PA) don't count; "0.0" does
-const hasDecimals = (txt) => txt.split('\n').some((l) => !isComment(l) && (splitLine(l)[1] ?? '').includes('.'));
+const hasDecimals = (txt) => activeTextOf(txt).split('\n').some((l) => !isIgnoredLine(l) && (splitLine(l)[1] ?? '').includes('.'));
+
+const hasDoubleStarLine = (txt) => activeTextOf(txt).split('\n').some((l) => l.trim().startsWith('**'));
 
 const rebalancePies = () => {
   for (const id of PIE_IDS) {
@@ -492,6 +525,7 @@ const rebalancePies = () => {
       textarea.value = textarea.defaultValue;
       try { localStorage.setItem(storageKey(id), textarea.value); } catch(e) {}
     }
+    if (textarea.value.includes('#') || hasDoubleStarLine(textarea.value)) continue;
     if (starOf(textarea.value) || emptyStarOf(textarea.value)) continue; // starred or invalid pies are not touched
     const holdings = parsePie(textarea.value).sort((a, b) => b.rawW - a.rawW);
     if (!holdings.length) continue;
@@ -504,8 +538,8 @@ const rebalancePies = () => {
     const remainderOrder = exactUnits.map((value, index) => ({ index, remainder: value - units[index] }))
       .sort((a, b) => b.remainder - a.remainder);
     for (let i = 0; i < remaining; i++) units[remainderOrder[i].index]++;
-    const comments = textarea.value.split('\n').map((l) => l.trim()).filter((l) => l.startsWith('#')); // moved after the rebalanced lines, as written; bare * lines are dropped
-    textarea.value = [...holdings.map(({ t, note }, index) => `${t} ${Number((units[index] / unitsPerPercent).toFixed(4))}${note ? ' ' + note : ''}`), ...comments].join('\n');
+    const balanced = holdings.map(({ t }, index) => `${t} ${Number((units[index] / unitsPerPercent).toFixed(4))}`).join('\n');
+    textarea.value = balanced;
     try { localStorage.setItem(storageKey(id), textarea.value); } catch(e) {}
   }
 };
@@ -711,12 +745,12 @@ const run = async () => {
       }
     }
   }
-  const unavailableNote = N === 2 && !intradaySamples ? ' (intraday data unavailable)' : '';
-  const skippedNote = skipped.length ? `\nNot charted (not enough common trading dates): ${skipped.join('; ')}.` : '';
+  const unavailableNote = N === 2 && !intradaySamples ? 'Intraday data unavailable.' : '';
+  const skippedNote = skipped.length ? `Not charted (not enough common trading dates): ${skipped.join('; ')}.` : '';
   const viaNote = used.filter((s) => data[s].via).map((s) => `${s} (used ${data[s].via})`);
-  const fallbackNote = viaNote.length ? `\nNo data for the market symbol, used the plain symbol instead: ${viaNote.join(', ')}.` : '';
-  const noDataNote = noData.length ? `\nNo data (empty * line): ${noData.join(', ')}.` : '';
-  setStatus(`Chart window: ${dates[0]} to ${dates[dates.length - 1]}${unavailableNote} ${skippedNote}${fallbackNote}${noDataNote}`,
+  const fallbackNote = viaNote.length ? `No data for the market symbol, used the plain symbol instead: ${viaNote.join(', ')}.` : '';
+  const noDataNote = noData.length ? `No data (empty * line): ${noData.join(', ')}.` : '';
+  setStatus([unavailableNote, skippedNote, fallbackNote, noDataNote].filter(Boolean).join('\n'),
     skipped.length > 0 || noData.length > 0);
 
   const rebal = $('mode').value === 'rb';
