@@ -34,7 +34,8 @@
     "stop": "pnpm node:args dist/main/drive/stop.js",
     "start:dev": "pnpm stop:dev && pnpm start:dev:main",
     "start": "pnpm stop && pnpm start:main",
-    "clean:start": "pnpm stop && pnpm clean:start:main"
+    "clean:start": "pnpm stop && pnpm clean:start:main",
+    "start:server": "pnpm node ./packages/main/drive/server.js --port=55555 --publicDir=../view --servicesDir=./services --log=false"
   },
   "dependencies": {
     "jrjs-lib": "github:javierrey/jrjs-lib",

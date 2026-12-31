@@ -33,3 +33,7 @@ Running the source code directly, not using the built `dist` folder:
 `pnpm start:dev`
 
 When running from source, shared content code is copied into the client target folder, `view/imported`, via the `sync-source` command.
+
+A portable standalone server is also available, with default arguments (port `55555`, publicDir `../view`, servicesDir `./services`):
+
+`pnpm start:server`
