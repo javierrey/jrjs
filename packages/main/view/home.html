@@ -11,21 +11,27 @@
   <!--link rel="stylesheet" href="./index.html.css"/-->
   <!--script type="module" src="./index.html.js"></script-->
   <link rel="stylesheet" href="./imported/lib/view/view.css"/>
+  <link rel="stylesheet" href="./imported/lib/view/md.css"/>
   <!--link rel="stylesheet" href="./imported/lib/view/view-x.css"/-->
-  <style>
-    /* @import "./imported/lib/view/view.css"; /* hide, use <link> */
+  <style>/* @import "./imported/lib/view/view.css"; /* hide, use <link> */
     body { margin: 16px; }
+    #info pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   </style>
   <script type="module">// _@ts-check 'use strict';
     import {
       environ, log, when, jsonStringify, CSSUtils,
-      ge, gt, qs, qa, appendHtml,
+      ge, gt, qs, qa, appendHtml, loadHtml,
     } from './hub.js';
-    when(() => document.body && CSSUtils.getCssVariable('--lib-view-view-css'))
-    .then(() => {
+    when(() =>
+      document.body
+      && CSSUtils.getCssVariable('--lib-view-view-css')
+      && CSSUtils.getCssVariable('--lib-view-md-css')
+    ).then(() => {
       CSSUtils.setCssTheme(environ.hub.theme);
-      appendHtml(document.body, `<h1>${environ.hub.moduleName ?? 'Home'}</h1>`);
-      appendHtml(document.body, `<pre>environ: ${jsonStringify(environ, null, 2)}</pre>`);
+      appendHtml(document.body, `<div id="overview" class="md-content"></div>`);
+      appendHtml(document.body, `<div id="info"></div>`);
+      appendHtml(ge('info'), `<pre>environ: ${jsonStringify(environ, null, 2)}</pre>`);
+      loadHtml('./content/overview.md', ge('overview'), 'beforeend');
     }).catch(() => {});
   </script>
 </head><body bgcolor="#808080">

@@ -5,7 +5,7 @@
     "target": "ESNext",
     "lib": ["ESNext", "DOM", "WebWorker"],
     "types": ["node"],
-    "typeRoots": ["./node_modules/jrjs/packages/imports/drive/dev_modules/@types"],
+    "typeRoots": ["./node_modules/jrjs-imports/packages/imports/drive/dev_modules/@types"],
     "allowJs": true,
     "maxNodeModuleJsDepth": 2,
     "declaration": true,
@@ -16,7 +16,6 @@
     "composite": false,
     "strict": true,
     "incremental": true,
-    "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
   },
