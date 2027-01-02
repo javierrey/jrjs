@@ -26,4 +26,4 @@ A portable standalone server is also available, with default arguments (port `55
 
 The main `jrjs-template` package.
 
-A runnable consumer application depending on the `jrjs-lib` and `jrjs-imports` projects.
+A runnable consumer application depending on the `jrjs-core` and `jrjs-imports` projects.
