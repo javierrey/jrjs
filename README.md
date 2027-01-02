@@ -18,7 +18,7 @@ To run the source code directly: `pnpm start:dev`
 
 Both commands call `sync-view` first, then run `main/drive/index.js`, launching a server, as configured in `main/drive/config.js`.
 
-The difference is that `start` runs the `dist` code, after building, and `start:dev` runs the `packages` code, without building.
+The difference is that `start` runs the `dist` code, requiring a build before, and `start:dev` runs the `packages` code, without building.
 
 A portable standalone server is also available, with default arguments (port `55555`, publicDir `../view`, servicesDir `./services`):
 
