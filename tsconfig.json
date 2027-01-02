@@ -28,6 +28,6 @@
     "dist",
     "gen",
     "**/*.{test,spec}.*",
-    "packages/**/jrjs"
+    "packages/**/jrjs-template"
   ]
 }

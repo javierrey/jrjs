@@ -1,8 +1,8 @@
-# jrjs
+# jrjs-template
 
-The `jrjs` template project.
+The `jrjs-template` repository is the source that can be cloned into a specific application.
 
-Dependent on `jrjs-lib` and `jrjs-imports` repositories.
+Dependent on `jrjs-core` and `jrjs-imports` repositories.
 
 ## Install and build
 
@@ -11,6 +11,12 @@ Install and build from the repo's root: `pnpm clean:build`
 ## Run
 
 From the repo's root: `pnpm start`. It will start the defined application, `pnpm start:main` by default.
+
+To run the source code directly: `pnpm start:dev`
+
+Both commands call `sync-view` first, then run `main/drive/index.js`, launching a server, as configured in `main/drive/config.js`.
+
+The difference is that `start` runs the `dist` code, after building, and `start:dev` runs the `packages` code, without building.
 
 A portable standalone server is also available, with default arguments (port `55555`, publicDir `../view`, servicesDir `./services`):
 

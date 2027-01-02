@@ -9,11 +9,11 @@ drive/index.js
 const config = {
   workersSize: 1, // 0, 1, 2, ... os.cpus().length
   primaryApps: [],
-  workerApps: ['jrjs-lib/packages/lib/drive/server/run.js'],
+  workerApps: ['jrjs-core/packages/lib/drive/server/run.js'],
   apps: [
     {
       name: 'server',
-      path: 'jrjs-lib/packages/lib/drive/server/run.js',
+      path: 'jrjs-core/packages/lib/drive/server/run.js',
       primary: false,
       requires: [],
       state: {},

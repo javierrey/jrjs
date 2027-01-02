@@ -7,11 +7,11 @@ import { environ, log, jsonStringify, setupClusterWorker } from './hub.js';
 log.info(`environ: ${jsonStringify(environ, null, 2)}`);
 
 environ.hub.clusterSize && setupClusterWorker(
-	import.meta.resolve('jrjs-lib/packages/lib/drive/worker.js'),
+	import.meta.resolve('jrjs-core/packages/lib/drive/worker.js'),
 	{ moduleName: environ.hub.moduleName },
 );
 
-import('jrjs-lib/packages/lib/drive/run.js');
+import('jrjs-core/packages/lib/drive/run.js');
 
 // test examples, @remove comments
 // http://localhost:3000?load=&locale=&theme=&p1=v%201&p2=v%202

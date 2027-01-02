@@ -2,12 +2,12 @@
 // @ts-check
 
 /**
-@typedef {import('jrjs-lib/packages/lib/drive/drive.js').PlainObject} PlainObject;
+@typedef {import('jrjs-core/packages/lib/drive/drive.js').PlainObject} PlainObject;
 */
 
 import { environ, Log, delay } from '../hub.js';
 
-export * from 'jrjs-lib/packages/lib/drive/drive.js';
+export * from 'jrjs-core/packages/lib/drive/drive.js';
 
 export const log = Log({ name: 'services', level: 3 });
 

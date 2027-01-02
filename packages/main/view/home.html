@@ -31,7 +31,7 @@
       appendHtml(document.body, `<div id="overview" class="md-content"></div>`);
       appendHtml(document.body, `<div id="info"></div>`);
       appendHtml(ge('info'), `<pre>environ: ${jsonStringify(environ, null, 2)}</pre>`);
-      loadHtml('./content/overview.md', ge('overview'), 'beforeend');
+      loadHtml('./imported/custom/README.md', ge('overview'), 'beforeend');
     }).catch(() => {});
   </script>
 </head><body bgcolor="#808080">

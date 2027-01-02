@@ -1,1 +1,1 @@
-// jrjs global.d.ts
+// jrjs-template global.d.ts
