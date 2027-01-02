@@ -6,6 +6,8 @@ Dependent on `jrjs-core` and `jrjs-imports` repositories.
 
 ## Install and build
 
+Template derived repositories need to be refactored first thing, replacing all code occurrences of `jrjs-template` into the new repo's name. 
+
 Install and build from the repo's root: `pnpm clean:build`
 
 ## Run
