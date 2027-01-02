@@ -1,4 +1,4 @@
-# jrjs-template
+# jrjs-template project
 
 The `jrjs-template` repository is the source that can be cloned into a specific application.
 
@@ -21,3 +21,9 @@ The difference is that `start` runs the `dist` code, after building, and `start:
 A portable standalone server is also available, with default arguments (port `55555`, publicDir `../view`, servicesDir `./services`):
 
 `pnpm start:server`
+
+# Package main
+
+The main `jrjs-template` package.
+
+A runnable consumer application depending on the `jrjs-lib` and `jrjs-imports` projects.
